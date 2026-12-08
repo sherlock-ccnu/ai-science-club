@@ -24,3 +24,44 @@
 .work-notes small { color:var(--muted); }
 .work-notes a { font-weight:650; text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:760px){.hci-workshop,.hci-concepts{grid-template-columns:1fr}.hci-concepts{gap:.65rem}}
+
+.lesson-subtitle { display:block; margin-top:.55em; font-size:clamp(20px,2vw,30px); line-height:1.45; letter-spacing:0; color:var(--forest); }
+.sr-dash { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.lesson-film { margin:1.5rem 0 2rem; padding:clamp(16px,2.4vw,30px); border:1px solid var(--line); border-radius:8px; background:#f6f3e9; }
+.lesson-film h3 { margin:0; font-size:clamp(22px,2.15vw,32px); }
+.lesson-film>p { margin:.55rem 0 1rem; }
+.system-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.system-pair figure { margin:0; padding:.9rem clamp(10px,1.25vw,20px); border:1px solid #d6d8c7; background:#fffdf6; border-radius:7px; }
+.system-pair figcaption { display:flex; align-items:baseline; flex-wrap:wrap; gap:.65rem; color:var(--forest); }
+.system-pair figcaption strong { font-family:var(--serif); font-size:1.24rem; }
+.system-pair figure svg { width:100%; max-height:145px; display:block; }
+.ipo { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0; margin:.35rem 0 0; list-style:none; gap:.35rem; }
+.ipo li { padding:.4rem; border-top:2px solid #d8d8cd; font-size:.95rem; line-height:1.45; color:#475443; }
+.ipo b,.feedback-sketch strong { display:block; color:var(--forest); }
+.lesson-film[data-frame="1"] .ipo li:nth-child(1),.lesson-film[data-frame="2"] .ipo li:nth-child(2),.lesson-film[data-frame="3"] .ipo li:nth-child(3) { background:#e6edde; border-color:#517451; }
+.roller,.pupil,.palm-slider,.screen-fill { transition:transform .8s ease-in-out; }
+.pupil { transform-box:fill-box; transform-origin:center; }
+.light-source,.light-beams,.sense-dot { transition:opacity .55s,fill .55s; }
+#systemsFilm[data-frame="0"] .light-source { opacity:.55; }
+#systemsFilm[data-frame="0"] .light-beams { opacity:.15; }
+#systemsFilm:not([data-frame="0"]) .sense-dot { fill:#fad078; }
+#systemsFilm[data-frame="3"] .roller { transform:translateY(63px); }
+#systemsFilm[data-frame="3"] .pupil { transform:scale(.48); }
+.lesson-film .film-caption { min-height:2em; font-size:1.05rem; line-height:1.65; color:var(--forest); font-weight:600; margin:1rem 0 .65rem; }
+.lesson-film-controls { display:flex; flex-wrap:wrap; gap:.5rem; }
+.lesson-film-controls button:disabled { opacity:.5; cursor:default; }
+.lesson-film .film-note { margin-bottom:0; font-size:.95rem; }
+.feedback-sketch { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:.4rem; margin-top:1.2rem; }
+.feedback-sketch>div { min-width:0; text-align:center; background:#fffdf6; border:1px solid var(--line); border-radius:6px; padding:.5rem .3rem; }
+.feedback-sketch svg { display:block; width:100%; height:clamp(64px,8vw,96px); }
+.feedback-sketch i { font-size:clamp(15px,2vw,26px); color:#637b61; }
+#feedbackFilm[data-frame="1"] .feedback-sketch>div:nth-of-type(1),#feedbackFilm[data-frame="2"] .feedback-sketch>div:nth-of-type(2),#feedbackFilm[data-frame="3"] .feedback-sketch>div:nth-of-type(3),#feedbackFilm[data-frame="4"] .feedback-sketch>div { border-color:#668568; background:#edf2e5; }
+.palm-slider { transform:translateY(var(--hand-shift,0px)); }
+.screen-fill { transform-box:fill-box; transform-origin:left; transform:scaleX(var(--screen-scale,.3)); }
+.return-path { position:relative; width:68%; margin:0 auto; height:1.55rem; border:2px dashed #9da596; border-top:0; border-radius:0 0 8px 8px; text-align:center; }
+.return-path::before { position:absolute; left:-6px; top:0; content:""; border:4px solid transparent; border-bottom:7px solid #758872; transform:translateY(-40%); }
+.return-path span { position:relative; top:.65rem; background:#f6f3e9; padding:0 .65em; font-size:.88rem; color:#51634e; }
+#feedbackFilm[data-frame="4"] .return-path { border-color:#517451; border-style:solid; border-top:0; }
+#feedbackFilm .film-caption { margin-top:1.45rem; }
+@media(max-width:720px){.system-pair{grid-template-columns:1fr}.feedback-sketch{gap:.2rem}.feedback-sketch span,.feedback-sketch strong{font-size:.92rem}.return-path{width:70%}}
+@media(prefers-reduced-motion:reduce){.lesson-film *{transition:none!important}}

@@ -9,7 +9,7 @@ $listener = New-Object Net.Sockets.TcpListener -ArgumentList ([Net.IPAddress]::L
 try { $listener.Start() } catch {
   try { $existing = (New-Object Net.WebClient).DownloadString($url + 'index.html') } catch { $existing = '' }
   $current = $false
-  if ($existing.Contains('name="lesson-build" content="interactive-lab-hci-2"')) {
+  if ($existing.Contains('name="lesson-build" content="interactive-lab-systems-3"')) {
     try { $current = (New-Object Net.WebClient).DownloadString($url + 'camera.js').Contains('function attachHandInput') } catch { $current = $false }
   }
   if ($current) {

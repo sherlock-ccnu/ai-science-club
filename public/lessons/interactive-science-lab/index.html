@@ -1,16 +1,53 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="lesson-build" content="interactive-lab-hci-2"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf7ef"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"><link rel="icon" href="art/s19.webp"><link rel="stylesheet" href="style.css"><title>第五课：让科学变得触手可及——AI跨学科互动实验室 | AI科学社</title><script defer src="catalog.js"></script><script defer src="demos.js"></script><script defer src="creative-demos.js"></script><script defer src="case-films.js"></script><script defer src="camera.js"></script><script defer src="featured.js"></script><script defer src="science-exhibits.js"></script><script defer src="creative-exhibits.js"></script><script defer src="interaction.js"></script><script defer src="app.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="lesson-build" content="interactive-lab-systems-3"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf7ef"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"><link rel="icon" href="art/s19.webp"><link rel="stylesheet" href="style.css"><title>第五课：让科学变得触手可及——人机交互与 AI 跨学科实验室 | AI科学社</title><script defer src="catalog.js"></script><script defer src="demos.js"></script><script defer src="creative-demos.js"></script><script defer src="case-films.js"></script><script defer src="camera.js"></script><script defer src="featured.js"></script><script defer src="science-exhibits.js"></script><script defer src="creative-exhibits.js"></script><script defer src="interaction.js"></script><script defer src="systems.js"></script><script defer src="app.js"></script></head>
 <body><a class="skip" href="#content">跳至课程内容</a>
 <header class="top"><div class="shell bar"><a href="#home" class="brand"><svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 10L3 7m9 5 9-5m-9 5v10"/></svg><strong>AI科学社</strong><span class="school">武汉市吴家山中学</span></a><nav aria-label="课件导航"><a href="#tech">技术启发</a><a href="#gallery">创意展览</a><a href="#lab">互动实验台</a><a href="#select">项目选题</a></nav><button id="full" class="quiet">⛶　全屏</button></div></header>
 <main id="content" class="shell" tabindex="-1">
-<section id="home" class="page"><div class="hero"><img class="heroart" src="art/club-lab.webp" alt="官网实验室插画：木质实验桌上的电脑、电子元件和实验器材"><div class="heroCopy"><div class="kicker">AI 科学社 · 第五课</div><h1>让科学变得<br>触手可及。</h1><div class="slogan">AI Interactive Science Lab</div><p>用摄像头感知世界，用手势改变现实，<br class="smallonly">用代码探索科学。</p><div class="actions"><a class="primary" href="#tech">开始第五课　→</a><button class="outline" data-demo="throw">试一试投球 ↗</button></div></div></div>
+<section id="home" class="page"><div class="hero"><img class="heroart" src="art/club-lab.webp" alt="官网实验室插画：木质实验桌上的电脑、电子元件和实验器材"><div class="heroCopy"><div class="kicker">AI 科学社 · 第五课</div><h1>让科学变得<br>触手可及<span class="lesson-subtitle"><span class="sr-dash">——</span>人机交互与 AI 跨学科实验室</span></h1><div class="slogan">AI Interactive Science Lab</div><p>用摄像头感知世界，用手势改变现实，<br class="smallonly">用代码探索科学。</p><div class="actions"><a class="primary" href="#tech">开始第五课　→</a><button class="outline" data-demo="throw">试一试投球 ↗</button></div></div></div>
 <div class="infobar"><span><b>45</b> 分钟课堂</span><span><b>06</b> 学科展区</span><span><b>37</b> 可操作实验</span><a href="plan.html">教师教案 ↗</a></div>
 <div class="sectionTitle"><div><div class="kicker">EXHIBITION DIRECTORY</div><h2>学科展厅</h2></div><a class="textlink" href="#gallery">浏览全部选题 →</a></div><div id="rooms" class="rooms"></div></section>
-<section id="tech" class="page" hidden><div class="sectionTitle"><div><div class="kicker">技术启发</div><h2>人怎样让设备听懂自己的意图？</h2></div><a href="#gallery">前往创意展览 →</a></div>
+<section id="tech" class="page" hidden><div class="sectionTitle"><div><div class="kicker">技术启发</div><h2>用系统的眼光看人机交互</h2></div><a href="#gallery">前往创意展览 →</a></div>
+<section id="systemsFilm" class="lesson-film" aria-labelledby="systemsTitle">
+<h3 id="systemsTitle">光线变强时，窗帘和瞳孔各会怎样？</h3>
+<p>系统是由相互联系、共同发挥作用的部分组成的整体。先划定观察的边界，再从三个环节理解它：<b>输入</b>是接收到的信号，<b>处理</b>把信号转为指令，<b>输出</b>是系统产生的动作或信号。</p>
+<div class="system-pair">
+<figure><figcaption><small>电子系统</small><strong>自动遮阳帘</strong></figcaption>
+<svg viewBox="0 0 330 108" aria-hidden="true">
+ <defs><clipPath id="windowGlass"><rect x="151" y="12" width="139" height="83" rx="2"/></clipPath><pattern id="blindWeave" width="9" height="8" patternUnits="userSpaceOnUse"><rect width="9" height="8" fill="#8caa94"/><path d="M0 7h9" stroke="#557762"/></pattern></defs>
+ <g class="light-source"><circle cx="48" cy="45" r="14" fill="#ecc45d"/><path d="M48 18v6m0 42v6M21 45h6m42 0h6M29 26l5 5m28 28l5 5M29 64l5-5m28-28l5-5" fill="none" stroke="#ad7a1d" stroke-width="2.5"/></g>
+ <path class="light-beams" d="m76 33 43-11m-42 24h44m-45 12 43 10" stroke="#c89224" stroke-width="3"/>
+ <rect x="146" y="7" width="149" height="93" rx="6" fill="#466652"/><g clip-path="url(#windowGlass)"><rect x="151" y="12" width="139" height="83" fill="#d3e8e5"/><path d="m150 83 48-38 28 20 31-36 40 33v42H150" fill="#a2bba2"/><path d="M221 10v88" stroke="#648677" stroke-width="3"/><g class="roller"><rect x="151" y="-63" width="139" height="87" fill="url(#blindWeave)"/><path d="M151 24h139" stroke="#365b49" stroke-width="4"/></g></g>
+ <rect x="105" y="73" rx="3" width="22" height="16" fill="#577566"/><circle class="sense-dot" cx="115" cy="81" r="5" fill="#bfd4c4"/><path d="M127 81h12V15h7" fill="none" stroke="#708b79" stroke-width="2"/>
+</svg>
+<ol class="ipo"><li><b>输入</b>室外传感器测光</li><li><b>处理</b>控制器比较阈值</li><li><b>输出</b>电机放下窗帘</li></ol></figure>
+<figure><figcaption><small>生物系统</small><strong>瞳孔对光反射</strong></figcaption>
+<svg viewBox="0 0 330 108" aria-hidden="true"><g class="light-source"><circle cx="48" cy="45" r="14" fill="#ecc45d"/><path d="M48 18v6m0 42v6M21 45h6m42 0h6M29 26l5 5m28 28l5 5M29 64l5-5m28-28l5-5" fill="none" stroke="#ad7a1d" stroke-width="2.5"/></g><path class="light-beams" d="m76 33 43-11m-42 24h44m-45 12 43 10" stroke="#c89224" stroke-width="3"/>
+ <path d="M139 56q67-72 144 0-76 67-144 0Z" fill="#fffdf6" stroke="#557261" stroke-width="3"/><circle cx="212" cy="55" r="29" fill="#85aa91" stroke="#4f7462" stroke-width="2"/>
+ <circle class="pupil" cx="212" cy="55" r="18" fill="#233b31"/><circle cx="207" cy="49" r="3" fill="#fffdf6"/><path d="M152 29q48-37 108-6" fill="none" stroke="#a4b4a2" stroke-width="2"/></svg>
+<ol class="ipo"><li><b>输入</b>视网膜感受光照</li><li><b>处理</b>中脑等神经通路传递、整合信号</li><li><b>输出</b>虹膜括约肌收缩，瞳孔缩小</li></ol></figure>
+</div><p class="film-caption" role="status"></p><div class="lesson-film-controls" role="group" aria-label="动图播放控制">
+<button type="button" data-play class="primary">播放动图</button>
+<button type="button" data-step>下一步</button><button type="button" data-reset>复位</button>
+</div>
+<p class="film-note">两幅图按教学节奏同步播放。试着只圈出「控制器」作为系统边界，它的输入和输出又是什么？</p></section>
+<div class="sectionTitle"><h2>人怎样让设备听懂自己的意图？</h2></div>
 <p class="intro">在手机上拖动音量条，听见声音变响，再往回调一点。人给指令，设备改变状态，人根据反馈决定下一步。这个来回的过程，就是一次人机交互。</p>
 <div class="hci-workshop panel"><div class="hci-task"><h3>用两种方式，把音箱调到 60%</h3><p>选一种输入，试着达到目标。再换一种，比较哪种更容易微调。这里的音箱用亮格和数字反馈，课堂外放音量由老师掌控。</p><div id="inputModes" class="chips" role="group" aria-label="选择输入方式"></div><div id="inputTask"></div></div>
 <div class="hci-receiver"><span>音箱面板 · 教学模拟</span><strong id="volumeNumber">30%</strong><meter id="volumeMeter" min="0" max="100" value="30" aria-label="音量"></meter><p id="inputTrace" role="status"></p><button class="quiet" id="resetVolume" type="button">复位到 30%</button></div></div>
 <div class="hci-concepts"><div><h3>输入与映射</h3><p>键盘、鼠标和触屏能传入按键或坐标。麦克风采样声音，摄像头采集图像，加速度计感知设备运动。程序规定这些读数分别控制什么，这个对应关系叫映射。</p></div><div><h3>事件与状态</h3><p>按一下是一次离散事件，拖动滑块会产生一串位置更新。“音量 60%”是设备当前的状态。相同的输入也可以按状态执行不同动作，例如同一按钮交替播放和暂停。</p></div><div><h3>反馈与下一步</h3><p>进度条、提示音、手柄振动分别提供视觉、听觉、触觉反馈。摊位周围很吵时，即使听不清提示音，参与者怎样知道手势已被识别？请为自己的作品选两种反馈。</p></div></div>
+<section id="feedbackFilm" class="lesson-film" aria-labelledby="feedbackTitle">
+<h3 id="feedbackTitle">看见 70% 后，为什么还要动一次手？</h3>
+<p>假设手掌从最低到最高，线性对应音量 0% 到 100%。目标是 60%。沿图观察手掌坐标、设备状态和人的下一步动作。</p>
+<div class="feedback-sketch"><div><span>动作输入</span>
+<svg viewBox="0 0 116 84" aria-hidden="true"><path d="M24 8v66m-5-65h10m-10 65h10" fill="none" stroke="#77917b" stroke-width="3"/><g class="palm-slider" fill="#d5b386" stroke="#765941" stroke-width="2.2" stroke-linejoin="round"><circle cx="24" cy="53" r="5" fill="#456b51" stroke="none"/><path d="M62 68 48 53q-3-5 1-7 2-1 5 2l4 3V34q0-5 4-5 3 0 3 4v12-16q0-4 4-4t4 5v14-12q0-4 4-4t4 4v14-9q0-4 3-4t4 4v17q0 7-6 14Z"/></g></svg>
+<strong data-height>高度 30%</strong></div>
+<i aria-hidden="true">→</i><div><span>映射与状态</span><svg viewBox="0 0 116 84" aria-hidden="true"><g stroke="#5b7963" stroke-width="2"><path d="M29 22h-9m9 13h-9m9 13h-9m9 13h-9m67-39h9m-9 13h9m-9 13h9m-9 13h9M43 12V5m14 7V5m14 7V5m-28 66v7m14-7v7m14-7v7"/><rect x="29" y="12" width="57" height="59" rx="8" fill="#d8e2d2"/><path d="M40 54V28m0 26h34m-28-6 21-17" fill="none" stroke-width="3"/></g></svg><strong data-state>音量 30%</strong></div>
+<i aria-hidden="true">→</i><div><span>视觉反馈</span><svg viewBox="0 0 116 84" aria-hidden="true"><rect x="13" y="13" width="89" height="53" rx="5" fill="#e3eada" stroke="#56725e" stroke-width="3"/><rect x="24" y="35" width="67" height="11" rx="2" fill="#c8d6c3"/><rect class="screen-fill" x="24" y="35" width="67" height="11" rx="2" fill="#527856"/><path d="M57 67v7m-19 1h39" stroke="#56725e" stroke-width="3"/></svg><strong data-screen>屏显 30%</strong></div></div>
+<div class="return-path"><span>读反馈，调整下一次输入</span></div>
+<p class="film-caption" role="status"></p><div class="lesson-film-controls" role="group" aria-label="动图播放控制">
+<button type="button" data-play class="primary">播放动图</button>
+<button type="button" data-step>下一步</button><button type="button" data-reset>复位</button>
+</div></section>
 <div class="sectionTitle"><div><div class="kicker">摄像头与动作识别</div><h2>计算机如何看见世界？</h2></div></div><div class="techgrid"><div class="panel"><div class="panelCap">手部关键点　/　预设输入动画</div><canvas id="hand" width="660" height="330" aria-label="腕点与五指的关键点，切换按钮可观察变化"></canvas><div id="gestureControls" class="chips"></div></div><div class="panel pad"><div class="kicker">INPUT → OUTPUT</div><h3 id="ruleTitle"></h3><p id="ruleText"></p><div class="rule" id="ruleCode"></div><p>手进入画面只是开始。哪一个动作算“抓住”、抓住后发生什么，由创作者决定。</p></div></div>
 <div class="flow"><b>摄像头</b><b>图像采集</b><b>手部关键点识别</b><b>程序判断</b><b>交互反馈</b></div><p class="intro">摄像头连续采集像素帧。手部模型估计腕点和指关节等 21 个位置。程序把指尖坐标映射到画布，再按距离或姿态更新物体，绘制图形、播放声音。请独立写一条“如果……就……”规则，再用自己的话从像素讲到屏幕反馈。</p>
 <div id="gestureReading"></div>

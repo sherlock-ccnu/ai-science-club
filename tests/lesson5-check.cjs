@@ -25,6 +25,33 @@ const screenDir=process.env.LESSON_SCREENSHOTS;
     assert.equal(await page.locator('.room').count(),6);await screenshot('lesson5-home');
     await page.locator('#full').click();assert.equal(await page.evaluate(()=>!!document.fullscreenElement),true);await page.locator('#full').click();
     await page.locator('nav a[href="#tech"]').click();await page.locator('#tech').waitFor({state:'visible'});await button(page,'握拳').click();assert.match(await page.locator('#ruleCode').innerText(),/收拢/);
+    assert.match(await page.title(), /人机交互与 AI 跨学科实验室/);
+    assert.match(await page.locator('#home h1').textContent(), /人机交互/);
+    const systems = page.locator('#systemsFilm');
+    const feedback = page.locator('#feedbackFilm');
+    const transform = locator => locator.evaluate(node => getComputedStyle(node).transform);
+    const pupilBefore = await transform(systems.locator('.pupil'));
+    await systems.locator('[data-play]').click();
+    await systems.locator('[data-play]').click();
+    assert.equal(await systems.getAttribute('data-frame'), '1');
+    await systems.locator('[data-step]').click();
+    assert.match(await systems.locator('[role=status]').innerText(), /中脑/);
+    await systems.locator('[data-step]').click();
+    assert.notEqual(await transform(systems.locator('.pupil')), pupilBefore);
+    assert.notEqual(await transform(systems.locator('.roller')), 'none');
+    assert.ok(await systems.locator('[data-step]').isDisabled());
+    await screenshot('lesson5-systems');
+    await systems.locator('[data-reset]').click();
+    assert.equal(await transform(systems.locator('.pupil')), pupilBefore);
+    for (const readings of [[70,30,30],[70,70,30],[70,70,70],[60,60,60]]) {
+      await feedback.locator('[data-step]').click();
+      const shown = await feedback.locator('.feedback-sketch strong').allTextContents();
+      assert.deepEqual(shown.map(v=>Number(v.match(/\d+/)[0])),readings);
+    }
+    await feedback.locator('[data-play]').click();
+    await page.waitForFunction(()=>document.querySelector('#feedbackFilm').dataset.frame==='2');
+    await feedback.locator('[data-reset]').click();
+    assert.equal(await feedback.getAttribute('data-frame'), '0');
     const trace = page.locator('#inputTrace');
     const trial = page.locator('#inputTask');
     for (let i = 0; i < 3; i++) await trial.getByRole('button').click();
@@ -106,6 +133,12 @@ async function ready(re){await page.waitForFunction(source=>new RegExp(source).t
     await page.setViewportSize({width:390,height:844});await page.goto(address);await screenshot('lesson5-mobile');for(const id of ['home','tech','gallery','lab','select']){await page.evaluate(id=>location.hash=id,id);await page.waitForFunction(id=>!document.getElementById(id).hidden,id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile overflow '+id)}
     await page.goto(address+'plan.html');assert.match(await page.locator('body').innerText(),/个人/);
     await ctx.setOffline(true);const file=pathToFileURL(path.resolve(__dirname,'../public/lessons/interactive-science-lab/index.html')).href;await page.goto(file);await page.locator('.room').first().waitFor();await page.locator('nav a[href="#lab"]').click();await page.locator('#lab').waitFor({state:'visible'});
+    await page.locator('nav a[href="#tech"]').click();
+    await systems.locator('[data-step]').click();
+    assert.match(await systems.locator('[role=status]').innerText(), /视网膜/);
+    await feedback.locator('[data-step]').click();
+    assert.match(await feedback.locator('[data-height]').innerText(), /70%/);
+    await page.locator('nav a[href="#lab"]').click();
     for(const id of await page.evaluate(()=>projects.map(p=>p.id))){await open(id);await close()}await page.locator('nav a[href="#select"]').click();await page.locator('#select').waitFor({state:'visible'});await page.fill('#team','离线体验');await page.fill('#idea','完全离线');await page.click('#save');await page.reload();assert.match(await page.locator('#summaryList').innerText(),/完全离线/);
     assert.deepEqual(bad,[]);assert.deepEqual(external,[]);assert.deepEqual(httpErrors,[]);console.log(JSON.stringify({browser:browser.version(),sourceImages:images.length,demos:37,externalRequests:external.length,consoleExceptions:bad.length,httpErrors:httpErrors.length,uniquePaths:seen.size,coldFileOffline:true,passed:true}));
   }finally{await browser.close()}
